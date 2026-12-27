@@ -1,6 +1,5 @@
-# o que o montar.sh gera
+# pacotes gerados
 dist/
-*.app
 *.zip
 *.tar.gz
 
@@ -18,7 +17,7 @@ coverage/
 *.nupkg
 *.snupkg
 
-# do macOS
+# arquivos de sistema
 .DS_Store
 Thumbs.db
 Desktop.ini

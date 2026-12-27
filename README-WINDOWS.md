@@ -87,7 +87,7 @@ Outras opções:
 .\montar.ps1 -Desinstalar         # remove o app e o atalho; mantém seus dados
 ```
 
-Também aceita o estilo do `montar.sh`: `.\montar.ps1 --pacote`, `--sem-abrir`,
+Também aceita opções com prefixo duplo: `.\montar.ps1 --pacote`, `--sem-abrir`,
 `--desinstalar`, `--ambos`, `--x64`, `--arm64`.
 
 Se o PowerShell bloquear o script:

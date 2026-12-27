@@ -2,14 +2,14 @@
 
 ## Diagnóstico do original
 
-- App nativo de macOS em Swift (AppKit + WKWebView), sem Electron.
-- `fonte/main.swift`: janela, barra de ferramentas nativa, uma `WKWebView` por aba,
+- App nativo de macOS em Swift (AppKit + WKWebView), sem Electron, mantido no repositório original [pinhoco/Brisa](https://github.com/pinhoco/Brisa).
+- [`fonte/main.swift`](https://github.com/pinhoco/Brisa/blob/main/fonte/main.swift): janela, barra de ferramentas nativa, uma `WKWebView` por aba,
   pré-carregamento, tema, zoom, modo cinema, menus, conta e modo de depuração.
-- `fonte/Textos.swift`: textos de interface em português, inglês e espanhol, além do
+- [`fonte/Textos.swift`](https://github.com/pinhoco/Brisa/blob/main/fonte/Textos.swift): textos de interface em português, inglês e espanhol, além do
   idioma enviado à página do YouTube (cookie `PREF`).
-- `web/estilo.css`: reestilização do YouTube (sem Shorts, grade adaptável, player
+- [`web/estilo.css`](https://github.com/pinhoco/Brisa/blob/main/web/estilo.css): reestilização do YouTube (sem Shorts, grade adaptável, player
   arejado, cartões, vidro, modo cinema, playlists).
-- `web/tela.js`: regras dentro da página (tema, Shorts, teatro, capas em alta,
+- [`web/tela.js`](https://github.com/pinhoco/Brisa/blob/main/web/tela.js): regras dentro da página (tema, Shorts, teatro, capas em alta,
   avatares de canal, modo cinema, navegação interna, textos e tela cheia).
 - O login e os cookies ficam no armazenamento local do WebKit; nada é enviado a
   servidores do Brisa.

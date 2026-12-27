@@ -22,7 +22,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# aceita também o estilo do montar.sh (--pacote, --sem-abrir, --desinstalar)
+# aceita também opções com prefixo duplo (--pacote, --sem-abrir, --desinstalar)
 foreach ($argumento in @($Resto)) {
     if ([string]::IsNullOrWhiteSpace($argumento)) { continue }
     switch ($argumento.ToLowerInvariant()) {
