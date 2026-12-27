@@ -1,0 +1,249 @@
+<Window x:Class="Brisa.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Brisa"
+        Width="1440" Height="900"
+        MinWidth="880" MinHeight="560"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="Transparent"
+        WindowStartupLocation="Manual"
+        Icon="Recursos/brisa.ico"
+        FontFamily="{DynamicResource FontePadrao}"
+        FontSize="13"
+        Foreground="{DynamicResource TextoBrush}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        Loaded="AoCarregar"
+        Closing="AoFechar"
+        StateChanged="AoMudarEstado"
+        PreviewKeyDown="AoPressionarTecla"
+        SizeChanged="AoTamanhoMudar">
+
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome x:Name="MolduraJanela"
+                        CaptionHeight="52" ResizeBorderThickness="6" GlassFrameThickness="-1"
+                        CornerRadius="0" UseAeroCaptionButtons="False" />
+  </shell:WindowChrome.WindowChrome>
+
+  <Grid x:Name="Raiz" Background="Transparent">
+    <Grid.RowDefinitions>
+      <RowDefinition x:Name="LinhaBarra" Height="52" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Barra de vidro no estilo do macOS: navegação, abas, cinema, busca, ações e botões de legenda -->
+    <Border x:Name="Barra" Grid.Row="0"
+            Background="{DynamicResource FundoBarraBrush}"
+            BorderBrush="{DynamicResource BordaBrush}"
+            BorderThickness="0,0,0,1">
+      <Grid Margin="12,0,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Voltar / Avançar num comprimido de vidro, como na barra do macOS -->
+        <Border Grid.Column="0" Height="36" Margin="0,0,14,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center" CornerRadius="18"
+                Background="{DynamicResource FundoNavegacaoBrush}"
+                shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Border.Effect>
+            <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.14" Color="#000000" />
+          </Border.Effect>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="BotaoVoltar" Style="{StaticResource BotaoNavegacao}" Click="Voltar_Click">
+              <TextBlock Text="&#xE72B;" FontFamily="{DynamicResource FonteIcones}" FontSize="13" />
+            </Button>
+            <Border Width="1" Height="20" Margin="0,0" VerticalAlignment="Center"
+                    Background="{DynamicResource BordaBrush}" />
+            <Button x:Name="BotaoAvancar" Style="{StaticResource BotaoNavegacao}" Click="Avancar_Click">
+              <TextBlock Text="&#xE72A;" FontFamily="{DynamicResource FonteIcones}" FontSize="13" />
+            </Button>
+          </StackPanel>
+        </Border>
+
+        <!-- Centro da barra: abas, cinema e busca sempre no meio da janela -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <!-- Abas na trilha branca do controle segmentado -->
+          <ScrollViewer x:Name="RolagemAbas"
+                        HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        SizeChanged="RolagemAbas_SizeChanged"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        PreviewMouseLeftButtonDown="AbasFundo_MouseDown">
+            <Grid x:Name="TrilhaDasAbas" HorizontalAlignment="Right">
+              <Border Background="{DynamicResource TrilhaAbasBrush}" CornerRadius="18">
+                <Border.Effect>
+                  <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.14" Color="#000000" />
+                </Border.Effect>
+              </Border>
+              <Border Style="{StaticResource TrilhaAbas}">
+                <StackPanel x:Name="PainelAbas" Orientation="Horizontal" HorizontalAlignment="Center" />
+              </Border>
+            </Grid>
+          </ScrollViewer>
+
+          <!-- Modo cinema -->
+          <Border Width="36" Height="36" Margin="12,0,8,0"
+                  VerticalAlignment="Center" CornerRadius="18"
+                  Background="{DynamicResource FundoNavegacaoBrush}"
+                  shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border.Effect>
+              <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.14" Color="#000000" />
+            </Border.Effect>
+            <Button x:Name="BotaoCinema" Style="{StaticResource BotaoBarra}"
+                    Width="36" Height="36" Click="Cinema_Click">
+              <TextBlock Text="&#xE7F4;" FontFamily="{DynamicResource FonteIcones}" FontSize="13" />
+            </Button>
+          </Border>
+
+          <!-- Busca -->
+          <Border x:Name="CaixaBusca" Width="320" Margin="0,0,6,0"
+                  Style="{StaticResource CaixaBuscaEstilo}"
+                  VerticalAlignment="Center"
+                  shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                  MouseLeftButtonDown="CaixaBusca_MouseDown">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="34" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="{DynamicResource FonteIcones}"
+                         FontSize="14" Foreground="{DynamicResource TextoTerciarioBrush}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <Grid Grid.Column="1" Margin="0,0,10,0">
+                <TextBox x:Name="CampoBusca" Style="{StaticResource CampoTexto}"
+                         KeyDown="CampoBusca_KeyDown" TextChanged="CampoBusca_TextChanged" />
+                <TextBlock x:Name="DicaBusca" Text="Buscar no YouTube" FontSize="14"
+                           Foreground="{DynamicResource TextoTerciarioBrush}"
+                           VerticalAlignment="Center" IsHitTestVisible="False" />
+              </Grid>
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <!-- Direita: ações e botões de legenda do Windows -->
+        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
+                    VerticalAlignment="Stretch"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <!-- Ações: tema e ajustes na mesma cápsula branca, como no macOS -->
+          <Border Height="36" Margin="0,0,6,0" VerticalAlignment="Center"
+                  CornerRadius="18" Background="{DynamicResource FundoNavegacaoBrush}"
+                  shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border.Effect>
+              <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.14" Color="#000000" />
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal" Margin="2,0">
+              <Button x:Name="BotaoTema" Style="{StaticResource BotaoBarra}"
+                      Width="32" Height="32" Click="Tema_Click">
+                <Grid Width="17" Height="17">
+                  <Path x:Name="DesenhoLua" Visibility="Collapsed"
+                        Stretch="Uniform" Width="15" Height="15"
+                        Fill="{DynamicResource TextoBrush}">
+                    <Path.Data>
+                      <CombinedGeometry GeometryCombineMode="Exclude">
+                        <CombinedGeometry.Geometry1>
+                          <EllipseGeometry Center="8,8.2" RadiusX="6.6" RadiusY="6.6" />
+                        </CombinedGeometry.Geometry1>
+                        <CombinedGeometry.Geometry2>
+                          <EllipseGeometry Center="11.8,4.4" RadiusX="6.2" RadiusY="6.2" />
+                        </CombinedGeometry.Geometry2>
+                      </CombinedGeometry>
+                    </Path.Data>
+                  </Path>
+                  <TextBlock x:Name="IconeTema" Text="&#xE706;" FontFamily="{DynamicResource FonteIcones}"
+                             FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+              <Button x:Name="BotaoConta" Style="{StaticResource BotaoBarra}"
+                      Width="32" Height="32" Click="Conta_Click">
+                <Grid Width="26" Height="26">
+                  <Ellipse x:Name="FotoConta" Width="24" Height="24" Visibility="Collapsed"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  <TextBlock x:Name="IconeConta" Text="&#xE713;" FontFamily="{DynamicResource FonteIcones}"
+                             FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+            </StackPanel>
+          </Border>
+
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch"
+                      Margin="6,0,0,0"
+                      shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button x:Name="BotaoMinimizar" Style="{StaticResource BotaoLegenda}" Height="52" Click="Minimizar_Click">
+              <TextBlock Text="&#xE921;" FontFamily="{DynamicResource FonteIcones}" FontSize="10" />
+            </Button>
+            <Button x:Name="BotaoMaximizar" Style="{StaticResource BotaoLegenda}" Height="52" Click="Maximizar_Click">
+              <TextBlock x:Name="IconeMaximizar" Text="&#xE922;" FontFamily="{DynamicResource FonteIcones}" FontSize="10" />
+            </Button>
+            <Button x:Name="BotaoFechar" Style="{StaticResource BotaoFechar}" Height="52" Click="Fechar_Click">
+              <TextBlock Text="&#xE8BB;" FontFamily="{DynamicResource FonteIcones}" FontSize="10" />
+            </Button>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Faixa do modo cinema: arrasta a janela e guarda os botões de legenda -->
+    <Border x:Name="AlcaCinema" Grid.Row="0" Visibility="Collapsed"
+            Background="#0B0B0C">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
+                    Margin="14,0,0,0" IsHitTestVisible="False">
+          <Image Source="Recursos/brisa.png" Width="18" Height="18"
+                 RenderOptions.BitmapScalingMode="HighQuality" Opacity="0.9" />
+          <TextBlock Text="Brisa" FontSize="12" Margin="8,0,0,0"
+                     Foreground="#8CFFFFFF" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel x:Name="BotoesCinema" Grid.Column="1" Orientation="Horizontal"
+                    VerticalAlignment="Top" Opacity="0"
+                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Button x:Name="BotaoMinimizarCinema" Style="{StaticResource BotaoLegenda}" Click="Minimizar_Click">
+            <TextBlock Text="&#xE921;" FontFamily="{DynamicResource FonteIcones}" FontSize="10" />
+          </Button>
+          <Button x:Name="BotaoMaximizarCinema" Style="{StaticResource BotaoLegenda}" Click="Maximizar_Click">
+            <TextBlock x:Name="IconeMaximizarCinema" Text="&#xE922;" FontFamily="{DynamicResource FonteIcones}" FontSize="10" />
+          </Button>
+          <Button x:Name="BotaoFecharCinema" Style="{StaticResource BotaoFechar}" Click="Fechar_Click">
+            <TextBlock Text="&#xE8BB;" FontFamily="{DynamicResource FonteIcones}" FontSize="10" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Páginas (uma WebView2 por aba) -->
+    <Grid x:Name="AreaPaginas" Grid.Row="1"
+          Background="{DynamicResource FundoJanelaBrush}"
+          SizeChanged="AreaPaginas_SizeChanged">
+
+      <Grid x:Name="Sobreposicao" Background="{DynamicResource FundoJanelaBrush}">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+          <Border Width="84" Height="84" CornerRadius="20" Background="{DynamicResource AcentoSuaveBrush}">
+            <Image Source="Recursos/brisa.png" Width="64" Height="64" RenderOptions.BitmapScalingMode="HighQuality" />
+          </Border>
+          <TextBlock x:Name="TextoCarregando" Text="Carregando o YouTube…"
+                     FontFamily="{DynamicResource FonteTitulo}" FontSize="17" FontWeight="SemiBold"
+                     Foreground="{DynamicResource TextoBrush}"
+                     HorizontalAlignment="Center" Margin="0,20,0,0" />
+          <TextBlock x:Name="DetalheCarregando" Text=""
+                     Foreground="{DynamicResource TextoSecundarioBrush}" FontSize="12"
+                     HorizontalAlignment="Center" Margin="0,6,0,0" />
+          <ProgressBar x:Name="Progresso" Style="{StaticResource ProgressoFino}"
+                       IsIndeterminate="True" Width="180" Margin="0,16,0,0" />
+          <Button x:Name="BotaoTentar" Content="Tentar novamente" Style="{StaticResource BotaoSecundario}"
+                  Margin="0,18,0,0" Visibility="Collapsed" Click="TentarNovamente_Click" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

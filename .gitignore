@@ -1,9 +1,32 @@
 # o que o montar.sh gera
 dist/
 *.app
+*.zip
+*.tar.gz
+
+# o que o montar.ps1 e o dotnet geram
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+*.nupkg
+*.snupkg
 
 # do macOS
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# arquivos temporários e de registro
+*.log
+*.tmp
+*.bak
 
 # nunca subir chaves, senhas ou credenciais (proteção contra envio por engano)
 .env

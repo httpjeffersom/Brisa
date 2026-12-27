@@ -1,0 +1,391 @@
+<Application x:Class="Brisa.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <ResourceDictionary>
+
+      <!-- Fontes -->
+      <FontFamily x:Key="FontePadrao">Segoe UI Variable Text, Segoe UI</FontFamily>
+      <FontFamily x:Key="FonteTitulo">Segoe UI Variable Display, Segoe UI Semibold, Segoe UI</FontFamily>
+      <FontFamily x:Key="FonteIcones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+      <!-- Cores: tema escuro (padrão). O serviço Tema troca os valores. -->
+      <SolidColorBrush x:Key="FundoJanelaBrush" Color="#0F0F10" />
+      <SolidColorBrush x:Key="FundoBarraBrush" Color="#E62C2C2E" />
+      <SolidColorBrush x:Key="FundoBuscaBrush" Color="#E61B1B1D" />
+      <SolidColorBrush x:Key="FundoNavegacaoBrush" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="TrilhaAbasBrush" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="AbaSelecionadaBrush" Color="#3AFFFFFF" />
+      <SolidColorBrush x:Key="SuperficieBrush" Color="#17171A" />
+      <SolidColorBrush x:Key="SuperficieMenuBrush" Color="#F21B1B1F" />
+      <SolidColorBrush x:Key="SuperficieHoverBrush" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="SuperficiePressBrush" Color="#33FFFFFF" />
+      <SolidColorBrush x:Key="ControleBrush" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="ControleHoverBrush" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="BordaBrush" Color="#17FFFFFF" />
+      <SolidColorBrush x:Key="BordaForteBrush" Color="#2BFFFFFF" />
+      <SolidColorBrush x:Key="TextoBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TextoSecundarioBrush" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="TextoTerciarioBrush" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="AcentoBrush" Color="#60CDFF" />
+      <SolidColorBrush x:Key="AcentoSuaveBrush" Color="#2660CDFF" />
+      <SolidColorBrush x:Key="AcentoHoverBrush" Color="#3D60CDFF" />
+      <SolidColorBrush x:Key="PerigoBrush" Color="#FF99A4" />
+      <SolidColorBrush x:Key="TextoSobreAcentoBrush" Color="#08131A" />
+      <SolidColorBrush x:Key="FecharHoverBrush" Color="#C42B1C" />
+      <SolidColorBrush x:Key="SombraBrush" Color="#99000000" />
+
+      <!-- Tooltip -->
+      <Style TargetType="ToolTip">
+        <Setter Property="Background" Value="{DynamicResource SuperficieMenuBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BordaBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontePadrao}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HasDropShadow" Value="True" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ToolTip">
+              <Border Background="{TemplateBinding Background}"
+                      BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="{TemplateBinding BorderThickness}"
+                      CornerRadius="6"
+                      Padding="{TemplateBinding Padding}">
+                <ContentPresenter />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Botão de ícone da barra -->
+      <Style x:Key="BotaoBarra" TargetType="Button">
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Fundo" Background="{TemplateBinding Background}" CornerRadius="17">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficieHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficiePressBrush}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Dupla voltar/avançar num só comprimido, como na barra do macOS -->
+      <Style x:Key="BotaoNavegacao" TargetType="Button" BasedOn="{StaticResource BotaoBarra}">
+        <Setter Property="Width" Value="37" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Fundo" Background="Transparent" CornerRadius="17">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficieHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficiePressBrush}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Botões de legenda (minimizar, maximizar, fechar) -->
+      <Style x:Key="BotaoLegenda" TargetType="Button" BasedOn="{StaticResource BotaoBarra}">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Fundo" Background="Transparent">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficieHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficiePressBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="BotaoFechar" TargetType="Button" BasedOn="{StaticResource BotaoLegenda}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Fundo" Background="Transparent">
+                <ContentPresenter x:Name="Conteudo" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource FecharHoverBrush}" />
+                  <Setter TargetName="Conteudo" Property="TextElement.Foreground" Value="White" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="#A02A1B" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Abas dentro da trilha branca, como no controle segmentado do macOS -->
+      <Style x:Key="TrilhaAbas" TargetType="Border">
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Background" Value="{DynamicResource TrilhaAbasBrush}" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+      </Style>
+
+      <Style x:Key="AbaRadio" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="13,0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RadioButton">
+              <Border x:Name="Fundo" Background="Transparent"
+                      CornerRadius="14" Padding="{TemplateBinding Padding}">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficieHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource AbaSelecionadaBrush}" />
+                  <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Campo de busca: cápsula discreta com foco azul -->
+      <Style x:Key="CaixaBuscaEstilo" TargetType="Border">
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Background" Value="{DynamicResource FundoBuscaBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BordaBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Effect">
+          <Setter.Value>
+            <DropShadowEffect BlurRadius="10" ShadowDepth="1" Opacity="0.14" Color="#000000" />
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="IsKeyboardFocusWithin" Value="True">
+            <Setter Property="BorderBrush" Value="{DynamicResource AcentoBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+
+      <!-- Campo de texto (busca) -->
+      <Style x:Key="CampoTexto" TargetType="TextBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource AcentoSuaveBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontePadrao}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TextBox">
+              <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                            HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Botões de diálogo -->
+      <Style x:Key="BotaoPrimario" TargetType="Button">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="Foreground" Value="{DynamicResource TextoSobreAcentoBrush}" />
+        <Setter Property="Background" Value="{DynamicResource AcentoBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontePadrao}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Fundo" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Fundo" Property="Opacity" Value="0.9" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="Fundo" Property="Opacity" Value="0.78" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="BotaoSecundario" TargetType="Button" BasedOn="{StaticResource BotaoPrimario}">
+        <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ControleBrush}" />
+      </Style>
+
+      <!-- Menu de contexto e itens -->
+      <Style TargetType="ContextMenu">
+        <Setter Property="Background" Value="{DynamicResource SuperficieMenuBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontePadrao}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="HasDropShadow" Value="False" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ContextMenu">
+              <Border Background="{TemplateBinding Background}"
+                      BorderBrush="{DynamicResource BordaBrush}"
+                      BorderThickness="1"
+                      CornerRadius="9"
+                      Padding="4"
+                      MinWidth="286"
+                      Margin="10">
+                <Border.Effect>
+                  <DropShadowEffect BlurRadius="26" ShadowDepth="5" Opacity="0.42" Color="#000000" />
+                </Border.Effect>
+                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource TextoBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontePadrao}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="9,7" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="MenuItem">
+              <Grid SnapsToDevicePixels="True">
+                <Border x:Name="Fundo" Background="{TemplateBinding Background}" CornerRadius="6" Margin="3,1" Padding="{TemplateBinding Padding}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="22" />
+                      <ColumnDefinition Width="22" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="18" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="Marcador" Grid.Column="0" Text="&#xE73E;"
+                               FontFamily="{DynamicResource FonteIcones}" FontSize="11"
+                               Foreground="{DynamicResource AcentoBrush}"
+                               VerticalAlignment="Center" Visibility="Collapsed" />
+                    <ContentPresenter Grid.Column="1" ContentSource="Icon" VerticalAlignment="Center"
+                                      Margin="0,0,4,0" />
+                    <ContentPresenter Grid.Column="2" ContentSource="Header" RecognizesAccessKey="True"
+                                      VerticalAlignment="Center" />
+                    <TextBlock x:Name="Seta" Grid.Column="3" Text="&#xE76C;"
+                               FontFamily="{DynamicResource FonteIcones}" FontSize="9"
+                               Foreground="{DynamicResource TextoTerciarioBrush}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed" />
+                  </Grid>
+                </Border>
+                <Popup x:Name="PART_Popup" Placement="Right" PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                       IsOpen="{TemplateBinding IsSubmenuOpen}" AllowsTransparency="True" Focusable="False"
+                       PopupAnimation="Fade" HorizontalOffset="-2">
+                  <Border Background="{DynamicResource SuperficieMenuBrush}"
+                          BorderBrush="{DynamicResource BordaBrush}" BorderThickness="1"
+                          CornerRadius="9" Padding="4" MinWidth="240" Margin="8">
+                    <Border.Effect>
+                      <DropShadowEffect BlurRadius="26" ShadowDepth="5" Opacity="0.42" Color="#000000" />
+                    </Border.Effect>
+                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                  </Border>
+                </Popup>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="Role" Value="SubmenuHeader">
+                  <Setter TargetName="Seta" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Marcador" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger Property="IsHighlighted" Value="True">
+                  <Setter TargetName="Fundo" Property="Background" Value="{DynamicResource SuperficieHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.55" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style TargetType="Separator">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Separator">
+              <Border Height="1" Margin="12,4" Background="{DynamicResource BordaBrush}" />
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Barra de progresso indeterminada -->
+      <Style x:Key="ProgressoFino" TargetType="ProgressBar">
+        <Setter Property="Height" Value="2" />
+        <Setter Property="Foreground" Value="{DynamicResource AcentoBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+      </Style>
+
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

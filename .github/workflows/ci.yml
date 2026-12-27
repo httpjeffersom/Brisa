@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restaurar
+        run: dotnet restore .\Brisa.sln
+
+      - name: Compilar Release
+        run: dotnet build .\Brisa.sln -c Release --no-restore
+
+      - name: Executar testes
+        run: dotnet test .\windows\Brisa.Tests\Brisa.Tests.csproj -c Release --no-build --verbosity normal
