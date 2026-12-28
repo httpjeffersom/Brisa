@@ -16,9 +16,9 @@
     <Description>Um jeito calmo de assistir YouTube no Windows.</Description>
     <Company>Brisa</Company>
     <Copyright>Código aberto, licença MIT. Não é afiliado ao YouTube nem ao Google.</Copyright>
-    <Version>1.2.1</Version>
-    <FileVersion>1.2.1.0</FileVersion>
-    <AssemblyVersion>1.2.1.0</AssemblyVersion>
+    <Version>1.2.2</Version>
+    <FileVersion>1.2.2.0</FileVersion>
+    <AssemblyVersion>1.2.2.0</AssemblyVersion>
     <NeutralLanguage>pt-BR</NeutralLanguage>
     <InvariantGlobalization>false</InvariantGlobalization>
     <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>

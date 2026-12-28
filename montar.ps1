@@ -85,7 +85,7 @@ $propsVersao = @()
 if (-not [string]::IsNullOrWhiteSpace($Versao)) {
     $VERSAO = $Versao.Trim().TrimStart('v', 'V')
     if ($VERSAO -notmatch '^\d+\.\d+\.\d+$') {
-        throw "Versão inválida: $Versao (use o formato X.Y.Z, ex.: 1.2.1)."
+        throw "Versão inválida: $Versao (use o formato X.Y.Z, ex.: 1.2.2)."
     }
     $propsVersao = @(
         "-p:Version=$VERSAO"
@@ -93,7 +93,7 @@ if (-not [string]::IsNullOrWhiteSpace($Versao)) {
         "-p:AssemblyVersion=$VERSAO.0"
     )
 } else {
-    $VERSAO = "1.2.1"
+    $VERSAO = "1.2.2"
     try {
         $xml = [xml](Get-Content -LiteralPath $PROJ -Raw)
         $valor = @($xml.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })[0]
